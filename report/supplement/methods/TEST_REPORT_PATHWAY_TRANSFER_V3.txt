@@ -1,0 +1,46 @@
+CASR-Surv / StabPathSurv-Transfer v3: local technical verification
+
+1. New test suite: 5 passed in 16.38 seconds.
+   - Discrimination-constrained IBS selection and unsupported-fold handling.
+   - Survival-curve fusion/shrinkage, including alpha=0.
+   - Original B3/M5 predictions match v2 on matched synthetic data and seeds.
+   - Bootstrap member counts, independent subsample refits and reproducibility.
+   - Held-out value/outcome isolation.
+   - Full 5x2 outer schedule, 3 inner folds, 10 arms, 7 scenarios on a synthetic fixture
+     with reduced member/refit/stability-draw counts; final lock and external evaluation.
+   - External expression and clinical files hidden during CV/locking.
+   - No overwrite, preservation of v1 universe and locked-file tamper detection.
+
+2. Prior regression suite: 13 passed, 5 warnings in 24.67 seconds.
+   (Core, v1 and v2 suites from the existing package; warnings did not cause failures.)
+
+3. Full DEFAULT synthetic protocol passed separately:
+   - 48 synthetic development observations, 155 shared genes, synthetic pathway definitions.
+   - All 10 arms; 5x2 outer folds; 3 inner folds; six ridge penalties for new branches;
+     30 bootstrap members per branch, 12 stability-selection draws and 5 independent refits.
+   - 700 outer fold/scenario/arm rows, 1,200 inner candidate metric rows.
+   - All 640 outer main Cox fits and all 3,200 outer stability-refit Cox fits converged.
+     Inner/final Cox fits also passed the implementation's fail-closed convergence checks.
+   - 30 members in each locked branch and in each of five separate locked refit bundles.
+   - Maximum absolute risk change under common monotone stress = 0.0 (reported fold mean).
+   - Final lock, external evaluation, 1,000 requested paired patient bootstrap draws;
+     133 external interval rows, 952–1,000 finite replicates depending on metric.
+   - Synthetic external fixture is relabeled/reordered and scale-transformed from
+     synthetic development data; it is a software test, NOT independent scientific evidence.
+   - Read-only internal and external summary commands exercised on completed synthetic outputs.
+
+4. Reduced real-size compatibility smoke test passed:
+   - Original TCGA processed matrix, 434 eligible patients, 95 events.
+   - Expression SHA-256: 451d0268075ae3ae5ad19ad9db461ca0490f710aa597abbec60833cf3cb4a806
+   - 10,490 deterministically sampled test genes; artificial pathway definitions,
+     not the actual frozen shared universe or real Reactome plan.
+   - One outer split, reduced two-member/two-draw configuration, nested tuning,
+     all 10 arms produced finite valid held-out curves. No Cox convergence failure.
+   - No scientific performance claim from this reduced test.
+
+5. Python compilation and both SLURM shell syntax checks passed.
+
+Limits: local environment uses Python 3.13, NumPy 2.3.5 and PyTorch 2.10.0+cpu;
+actual Nibi environment and full TCGA/Reactome/AC-ICAM scientific run must still be verified.
+No Nibi model fitting or untouched-cohort evaluation performed here. No performance target
+is claimed achieved. The prior locked v1/v2 artifacts are not included or modified by this patch.

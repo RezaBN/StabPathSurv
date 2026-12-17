@@ -1,0 +1,12 @@
+StabPathSurv-Transfer v2 — local verification
+
+Source inspected: installed v1 implementation from RBN_StabPathSurv_Transfer_Patch.zip, base from StabPathSurv_Nibi.zip. v1 source SHA-256 matches reported Nibi v1 manifest (4841eab685ec1e927c4e48c73f2aadb87daa9ffc3be9ba37f0f1170267aed1d4).
+
+Unit / integration suite: 5 new tests passed. Covers finite-difference Cox gradient with tied times, regularization direction and exact-zero elastic solution, baseline metrics, constant prediction diagnostics, rank/pathway/pair/contrast invariance and patient locality, missingness and ties, holdout modification isolation, deterministic selection, 10-arm nested 5x2 CV, locked fits, missing external clinical files during development, 9-arm external evaluation, output overwrite refusal, artifact tamper detection and unchanged v1 universe hashes.
+Combined base core + v1 + v2 suite: 13 passed in 26.29 s (5 warnings from v1 PyTorch zero-element initialization; no v2 test failures).
+
+Full DEFAULT synthetic protocol: 48 patients, artificial annotations, all ten arms, 5x2 outer/3 inner, 12 stability bootstrap draws, 5 subsample fits, 60 MLP epochs, full final lock, 9 compatible external arms, 1,000 bootstrap draws. Verified 700 fold/scenario records, 720 inner candidate records and 119 bootstrap metric/difference records. Synthetic external evaluation is an interface test, not independent evidence.
+
+Reduced actual TCGA-size smoke: exact processed expression SHA-256 451d0268075ae3ae5ad19ad9db461ca0490f710aa597abbec60833cf3cb4a806 matches user-reported locked manifest. Verified 434 eligible patients, 95 events, 40,968 original columns. Artificial 10,490-gene universe, 105 artificial pathways, 420 pairs, 206 contrasts; 2 outer folds, 1 repeat, 2 inner folds, 2 stability draws, 2 refits, 5 MLP epochs. All 10 arms, 140 fold/scenario rows, 96 inner fits, final lock, zero nonconverged outer/inner/resample Cox solves. No real AC-ICAM outcomes or real Reactome file available locally. Artificial annotation makes smoke performance uninterpretable and not reported as research results.
+
+Actual full Nibi/Reactome experiment and actual AC-ICAM v2 evaluation not executed here. No performance target demonstrated. Untouched confirmatory cohort not supplied. Local environment differs from Nibi; run included tests on Nibi first.

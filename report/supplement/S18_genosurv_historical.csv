@@ -1,0 +1,9 @@
+version,model,reported_mean_c
+v2,stable_gene_cox,0.571238
+v2,pathway_cox,0.549853
+v2,fixed_blend,0.564866
+v2,nested_selector,0.557437
+v3,gene_mlp,0.544261
+v3,pathway_mlp,0.527853
+v3,dual_view_mlp,0.562875
+v3,nested_selector,0.548107

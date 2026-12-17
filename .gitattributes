@@ -1,0 +1,9 @@
+# Keep report payloads byte-stable for the supplied SHA-256 manifest.
+report/** -text
+*.pdf binary
+*.png binary
+*.docx binary
+*.sbatch text eol=lf
+src/**/*.py text eol=lf
+scripts/*.py text eol=lf
+tests/*.py text eol=lf

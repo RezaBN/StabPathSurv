@@ -1,0 +1,4 @@
+# Figure generation from the published summaries
+matplotlib
+numpy
+pandas

@@ -1,0 +1,18 @@
+........                                                                 [100%]
+=============================== warnings summary ===============================
+tests/test_pathway_transfer.py::test_cv_lock_evaluate_default_protocol
+tests/test_pathway_transfer.py::test_cv_lock_evaluate_default_protocol
+tests/test_pathway_transfer.py::test_cv_lock_evaluate_default_protocol
+tests/test_pathway_transfer.py::test_cv_lock_evaluate_default_protocol
+tests/test_pathway_transfer.py::test_cv_lock_evaluate_default_protocol
+  /opt/pyvenv/lib/python3.13/site-packages/torch/nn/modules/linear.py:124: UserWarning: Initializing zero-element tensors is a no-op
+    init.kaiming_uniform_(self.weight, a=math.sqrt(5))
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+8 passed, 5 warnings in 10.64s
+
+Separate compatibility smoke test (not performance evidence):
+Original TCGA expression NPZ SHA-256: 451d0268075ae3ae5ad19ad9db461ca0490f710aa597abbec60833cf3cb4a806
+Actual TCGA data: 434 eligible patients, 95 events.
+Synthetic external labels and synthetic pathway sets; reduced 2-fold, 1-repeat, 1-seed, 1-epoch CV completed. No real AC-ICAM performance evaluated.
+Both SLURM scripts passed bash -n syntax checks.
